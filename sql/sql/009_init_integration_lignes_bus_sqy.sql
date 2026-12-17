@@ -18,3 +18,13 @@ CREATE TABLE lignes_bus_sqy (
     CONSTRAINT uq_lignes_bus_sqy_id UNIQUE (ligne_id),
     CONSTRAINT chk_lignes_bus_sqy_pmr CHECK (pmr IN (0, 1))
 );
+
+-- création de la table mart des bus par réseau de ligne 
+
+CREATE TABLE mart_bus_par_reseau (
+    reseau              VARCHAR2(150) PRIMARY KEY,
+    nb_lignes_calculees NUMBER NOT NULL,
+    nb_pmr              NUMBER NOT NULL,
+    longueur_totale     NUMBER(14, 2) NOT NULL,
+    updated_at          TIMESTAMP WITH TIME ZONE DEFAULT SYSTIMESTAMP NOT NULL
+);
